@@ -8,8 +8,9 @@
 | 4 | Changed build-info `java.source` and `java.target` values from Maven compiler properties to `${java.version}`. | Spring Boot 3.3's build-info goal rejected the old properties because they resolve to null in this build. | Spring Boot 3.3 build output |
 | 5 | Updated JaCoCo from 0.8.7 to 0.8.12 for the Java 21 hop. | JaCoCo 0.8.7 cannot instrument Java 21 class files (major version 65). | Java 21 build output |
 | 6 | Updated the Gradle wrapper to 8.5 and CI/devcontainer Java pins to Java 21. | Gradle 7.5.1 does not support Java 21, and the final runtime pin must be consistent across supported build and development environments. | Upgrade plan |
-| 7 | Did not add trailing-slash compatibility configuration. | The existing 41-test suite passes without it and no test establishes a trailing-slash contract; no behavior-restoring change was needed. | Spring Framework 6 behavior risk; test results |
+| 7 | Added a servlet filter that removes a trailing slash before dispatching requests. | Spring Framework 6 no longer matches trailing slashes by default; the verifier found that the old application served the trailing-slash owner, vet, and actuator URLs with 200, so compatibility is required. | Spring Framework 6 behavior risk; verifier findings |
 | 8 | Kept `javax.cache:cache-api`. | The plan explicitly identifies JCache 1.1 as separate from the Jakarta namespace migration; Ehcache cache startup remains successful. | Upgrade plan |
+| 9 | Disabled generation of `git.properties` while retaining the build-info contributor. | Boot 3.3 exposes a `git` object when the generated file is present, while the baseline `/actuator/info` response contains only `build`; disabling generation preserves that response shape. | Actuator comparison; verifier findings |
 
 ## Left for a person
 
