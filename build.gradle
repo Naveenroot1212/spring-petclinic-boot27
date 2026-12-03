@@ -1,5 +1,5 @@
 plugins {
-  id 'org.springframework.boot' version '2.7.18'
+  id 'org.springframework.boot' version '3.0.13'
   id 'io.spring.dependency-management' version '1.0.13.RELEASE'
   id 'java'
 }
@@ -7,7 +7,7 @@ plugins {
 apply plugin: 'java'
 
 group = 'org.springframework.samples'
-version = '2.7.18'
+version = '3.0.13'
 sourceCompatibility = '17'
 
 repositories {
@@ -28,12 +28,14 @@ dependencies {
   runtimeOnly 'org.springframework.boot:spring-boot-starter-actuator'
   runtimeOnly "org.webjars.npm:bootstrap:${webjarsBootstrapVersion}"
   runtimeOnly "org.webjars.npm:font-awesome:${webjarsFontawesomeVersion}"
-  runtimeOnly 'org.ehcache:ehcache'
+  runtimeOnly 'org.ehcache:ehcache::jakarta'
   runtimeOnly 'com.h2database:h2'
-  runtimeOnly "mysql:mysql-connector-java:${mysqlVersion}"
+  runtimeOnly "com.mysql:mysql-connector-j:${mysqlVersion}"
   runtimeOnly 'org.postgresql:postgresql'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
   testImplementation 'org.springframework.boot:spring-boot-starter-test'
+  implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
+  runtimeOnly 'org.glassfish.jaxb:jaxb-runtime'
 }
 
 tasks.named('test') {
