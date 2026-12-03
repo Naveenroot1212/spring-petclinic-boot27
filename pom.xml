@@ -61,6 +61,7 @@
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Approved Hop 5 dependency: preserves VetTests' serialization behavior while removing the deprecated Spring utility on Java 21. -->
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
